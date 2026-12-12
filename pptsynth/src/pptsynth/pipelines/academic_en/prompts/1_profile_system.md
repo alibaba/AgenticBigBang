@@ -136,11 +136,11 @@ high-leverage clarifications:
   - `Tile Ablation: +17.1 AP-Small from tile-and-stitch on COCO.`                                ← Δ + attribution
   - `Convergence: Theorem 3.8 establishes E[‖∇f(x_k)‖²] ≤ O(1/ε) iterations under uniform sampling.`  ← theorem verbatim
   - `Pretraining Scale: 7 million paired image-text examples drawn from LAION-2B.`              ← exact dataset size
-  - `Inference Cost: 30 seconds of CPU per query on a single A100.`                              ← setup constant
+  - `Inference Cost: 30 seconds of CPU time per query with one GPU.`                           ← setup constant
   - `MNIST: Stores digit images; network uses N_v = 784 visible neurons and N_h = 50 hidden neurons.`  ← architecture constants
   - `Per-iteration Cost: O(nr + rk² + k³) per iteration versus O(n²r) for full-gradient methods.`     ← O(...) bound stated as the bullet's payload
   - `Theory: OBCD provides O(1/ε) ergodic complexity to ε-BS_k stationarity.`                    ← O(1/ε) stated as the bullet's payload
-  - `Training: 5 random seeds, batch size 256, learning rate 1e-4 for 100 epochs on 8×A100.`     ← training hyperparameters listed
+  - `Training: 5 random seeds, batch size 256, learning rate 1e-4 for 100 epochs on 8 GPUs.`     ← training hyperparameters listed
   - `MNIST: 60,000 training images stored with N_h = 500 hidden neurons.`                       ← dataset count + architecture constant
 
   The contrast is structural, not stylistic. The GOOD bullets state
@@ -228,7 +228,7 @@ shapes contrast like this:
   image-text pairs from LAION-2B."*
 - Setup constants — scope: *"Outline the runtime budget per query
   on the paper's evaluation hardware."*  answer: *"30 s/query on
-  A100."*
+  a single GPU."*
 - Trap correction — scope: *"Distinguish decision-level fusion
   from feature-level fusion in the method narrative."*  answer:
   *"the model fuses at the decision level, not the feature
